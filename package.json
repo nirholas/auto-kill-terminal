@@ -1,7 +1,7 @@
 {
     "name": "auto-kill-terminal",
     "version": "1.0.0",
-    "description": "Stop AI agents from leaving zombie terminals in VS Code and GitHub Codespaces. Copy-paste terminal management rules for GitHub Copilot, Claude Code, Gemini, Cursor, Windsurf, and more.",
+    "description": "Installer and templates that add terminal management rules (use background terminals, always kill them) to AI agent instruction files for Copilot, Claude Code, Gemini, Cursor, Windsurf and Cline, to stop zombie terminals in VS Code and GitHub Codespaces",
     "keywords": [
         "ai-agent",
         "terminal",
@@ -37,5 +37,12 @@
     "type": "module",
     "bin": {
         "auto-kill-terminal": "./install.sh"
+    },
+    "scripts": {
+        "test": "node --test tests/*.test.js",
+        "demo": "bash examples/try-it.sh"
+    },
+    "engines": {
+        "node": ">=18"
     }
 }
