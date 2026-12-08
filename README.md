@@ -76,13 +76,38 @@ Add terminal management rules to your agent instruction files. These **five bull
 
 ## Quick Start
 
-```bash
-# Option 1: Clone and copy what you need
-git clone https://github.com/nirholas/auto-kill-terminal.git
-cp auto-kill-terminal/.github/copilot-instructions.md your-project/.github/
+auto-kill-terminal is a one-file bash installer plus copy-paste templates that add the five rules above to the instruction files AI coding agents read (Copilot, Claude Code, Gemini, Cursor, Windsurf, Cline, AGENTS.md).
 
-# Option 2: Just copy the 5 bullet points from "The Fix" into your existing instruction file
+```bash
+git clone https://github.com/nirholas/auto-kill-terminal.git
+cd your-project
+bash ../auto-kill-terminal/install.sh --dry-run   # preview, writes nothing
+bash ../auto-kill-terminal/install.sh             # append the rules
+bash ../auto-kill-terminal/install.sh --check     # exit 1 if any agent file lacks the rules
 ```
+
+With no flags the installer appends to every agent file it finds in the project, or creates `.github/copilot-instructions.md` and `CLAUDE.md` if there are none. Re-running is safe: files that already have the rules are skipped.
+
+| Flag | Effect |
+|---|---|
+| `--dry-run` | Show what would change, write nothing |
+| `--check` | Print `[ok]` / `[missing]` per file, exit 1 if any is missing (CI-friendly, writes nothing) |
+| `--force` | Replace the block this installer wrote earlier |
+| `--dir PATH` | Work on another directory |
+| `--all` | Copilot, Claude, Gemini, AGENTS.md and Cursor files |
+| `--copilot` `--claude` `--gemini` `--cursor` `--windsurf` `--cline` | Only the named file(s) |
+
+Or install from npm: `npx auto-kill-terminal --dry-run`. Prefer to do it by hand? Copy the five bullet points from "The Fix" into your existing instruction file.
+
+### Try it without touching a real project
+
+```bash
+bash examples/try-it.sh
+```
+
+Builds a throwaway project, runs a dry run, install, `--check` (passing and failing) and `--force`, then deletes it. Verify your checkout with `npm test` (Node 18+, runs the installer and the devcontainer feature in temp directories).
+
+More: [Getting started](docs/getting-started.md) | [Examples](docs/examples.md) | [Agent files](docs/agent-files.md) | [Dev containers](docs/devcontainers.md) | [Troubleshooting](docs/troubleshooting.md) | [llms.txt](llms.txt)
 
 ## Setup by Agent
 

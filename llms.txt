@@ -1,32 +1,32 @@
 # auto-kill-terminal
 
-> Stop AI agents from leaving zombie terminals in VS Code and GitHub Codespaces.
+> A bash installer and set of templates that add terminal management rules (always use background terminals, always kill them after each command) to the instruction files AI coding agents read: GitHub Copilot, Claude Code, Gemini, Cursor, Windsurf, Cline and AGENTS.md. It exists to stop zombie terminals piling up in VS Code and GitHub Codespaces.
 
-## What is this?
+The installer only reads and appends to markdown and rules files. It never starts, signals or kills processes.
 
-A set of copy-paste instruction rules that tell AI coding agents (GitHub Copilot, Claude Code, Gemini, Cursor, Windsurf, Cline, etc.) to properly manage terminal lifecycle — specifically to always use background terminals and kill them after commands complete.
+## Install and use
 
-## The core rules
+- [README](README.md): problem, the five rules, quick start and flag table
+- [Getting started](docs/getting-started.md): install from a clone or npm, options, verifying a checkout
+- [Examples](docs/examples.md): CI check, update in place, dev container and Codespaces setup
+- [install.sh](install.sh): the installer (`--dry-run`, `--check`, `--force`, `--dir`, `--all`, per-agent flags)
+- [examples/try-it.sh](examples/try-it.sh): runnable tour of the installer in a temporary project
 
-1. Always use background terminals (`isBackground: true`) for every command so a terminal ID is returned
-2. Always kill the terminal after the command completes, whether it succeeds or fails
-3. Do not reuse foreground shell sessions
-4. In GitHub Codespaces, agent-spawned terminals may be hidden — they still work
-5. If a terminal appears unresponsive, kill it and create a new one
+## Where each agent reads its rules
 
-## Where to add these rules
+- [Agent files](docs/agent-files.md): which file each agent reads
+- [Templates](templates/CLAUDE.md): ready-to-copy files for Claude Code, Gemini, Copilot, Cursor, Windsurf, Cline and AGENTS.md
+- [Inline snippets](templates/inline-short.md): one to three line versions for prompts
 
-- GitHub Copilot: `.github/copilot-instructions.md`
-- Claude Code: `CLAUDE.md`
-- Gemini: `GEMINI.md`
-- Cursor: `.cursorrules`
-- Windsurf: `.windsurfrules`
-- Cline: `.clinerules`
-- Multi-agent: `AGENTS.md`
+## Background
 
-## More info
+- [Why background terminals](docs/why.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Dev containers and Codespaces](docs/devcontainers.md)
+- [Full reference for LLMs](llms-full.txt)
 
-- Full documentation: https://github.com/nirholas/auto-kill-terminal/blob/main/llms-full.txt
-- Repository: https://github.com/nirholas/auto-kill-terminal
-- License: All rights reserved (see LICENSE)
+## Project
 
+- [Tests](tests/install.test.js): `npm test` runs the installer and the devcontainer feature in temp directories
+- [Changelog](CHANGELOG.md)
+- [Repository](https://github.com/nirholas/auto-kill-terminal)
