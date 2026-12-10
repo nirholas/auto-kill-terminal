@@ -1,0 +1,32 @@
+# auto-kill-terminal
+
+> A bash installer and set of templates that add terminal management rules (always use background terminals, always kill them after each command) to the instruction files AI coding agents read: GitHub Copilot, Claude Code, Gemini, Cursor, Windsurf, Cline and AGENTS.md. It exists to stop zombie terminals piling up in VS Code and GitHub Codespaces.
+
+The installer only reads and appends to markdown and rules files. It never starts, signals or kills processes.
+
+## Install and use
+
+- [README](https://github.com/nirholas/auto-kill-terminal/blob/main/README.md): problem, the five rules, quick start and flag table
+- [Getting started](https://nirholas.github.io/auto-kill-terminal/getting-started.html): install from a clone or npm, options, verifying a checkout
+- [Examples](https://nirholas.github.io/auto-kill-terminal/examples.html): CI check, update in place, dev container and Codespaces setup
+- [install.sh](https://github.com/nirholas/auto-kill-terminal/blob/main/install.sh): the installer (`--dry-run`, `--check`, `--force`, `--dir`, `--all`, per-agent flags)
+- [examples/try-it.sh](https://github.com/nirholas/auto-kill-terminal/blob/main/examples/try-it.sh): runnable tour of the installer in a temporary project
+
+## Where each agent reads its rules
+
+- [Agent files](https://nirholas.github.io/auto-kill-terminal/agent-files.html): which file each agent reads
+- [Templates](https://github.com/nirholas/auto-kill-terminal/blob/main/templates/CLAUDE.md): ready-to-copy files for Claude Code, Gemini, Copilot, Cursor, Windsurf, Cline and AGENTS.md
+- [Inline snippets](https://github.com/nirholas/auto-kill-terminal/blob/main/templates/inline-short.md): one to three line versions for prompts
+
+## Background
+
+- [Why background terminals](https://nirholas.github.io/auto-kill-terminal/why.html)
+- [Troubleshooting](https://nirholas.github.io/auto-kill-terminal/troubleshooting.html)
+- [Dev containers and Codespaces](https://nirholas.github.io/auto-kill-terminal/devcontainers.html)
+- [Full reference for LLMs](https://github.com/nirholas/auto-kill-terminal/blob/main/llms-full.txt)
+
+## Project
+
+- [Tests](https://github.com/nirholas/auto-kill-terminal/blob/main/tests/install.test.js): `npm test` runs the installer and the devcontainer feature in temp directories
+- [Changelog](https://github.com/nirholas/auto-kill-terminal/blob/main/CHANGELOG.md)
+- [Repository](https://github.com/nirholas/auto-kill-terminal)

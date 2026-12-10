@@ -41,6 +41,15 @@
 
 </div>
 
+# auto-kill-terminal
+
+auto-kill-terminal is a one-file bash installer plus copy-paste templates that add five terminal management rules (use background terminals, always kill them) to the instruction files AI coding agents read (Copilot, Claude Code, Gemini, Cursor, Windsurf, Cline, AGENTS.md), so agents stop leaving zombie terminals behind in VS Code and GitHub Codespaces. It only reads and appends to markdown and rules files; it never starts or kills processes.
+
+```bash
+npx auto-kill-terminal --dry-run   # preview in the current project, writes nothing
+npx auto-kill-terminal             # append the rules to the agent files it finds
+```
+
 ---
 
 ## The Problem
@@ -51,10 +60,10 @@ In GitHub Codespaces, this is catastrophic:
 
 | Symptom | Cause |
 |---|---|
-| 🧟 **Ghost terminals** | Foreground terminals get reused — stale sessions persist and silently block new ones |
+| 🧟 **Ghost terminals** | Foreground terminals get reused: stale sessions persist and silently block new ones |
 | 👻 **Invisible accumulation** | Background terminals in Codespaces aren't shown in the UI panel |
 | 🔄 **Infinite retries** | Agents hammer the same dead session instead of killing it and starting fresh |
-| 🆔 **Lost terminal IDs** | Without `isBackground: true`, no terminal ID is returned — cleanup is impossible |
+| 🆔 **Lost terminal IDs** | Without `isBackground: true`, no terminal ID is returned: cleanup is impossible |
 
 **The result:** your Codespace fills with orphaned terminals → commands timeout → the agent gets confused → you waste tokens on retries.
 
@@ -105,14 +114,14 @@ Or install from npm: `npx auto-kill-terminal --dry-run`. Prefer to do it by hand
 bash examples/try-it.sh
 ```
 
-Builds a throwaway project, runs a dry run, install, `--check` (passing and failing) and `--force`, then deletes it. Verify your checkout with `npm test` (Node 18+, runs the installer and the devcontainer feature in temp directories).
+Builds a throwaway project, runs a dry run, install, `--check` (passing and failing) and `--force`, then deletes it. Verify your checkout with `npm test` (Node `^22.20.0` or `>=24.5.0`, runs the installer and the devcontainer feature in temp directories).
 
 More: [Getting started](docs/getting-started.md) | [Examples](docs/examples.md) | [Agent files](docs/agent-files.md) | [Dev containers](docs/devcontainers.md) | [Troubleshooting](docs/troubleshooting.md) | [llms.txt](llms.txt)
 
 ## Setup by Agent
 
 <details>
-<summary><b>🤖 GitHub Copilot</b> — <code>copilot-instructions.md</code></summary>
+<summary><b>🤖 GitHub Copilot</b>: <code>copilot-instructions.md</code></summary>
 
 ```markdown
 ## Terminal Management
@@ -126,7 +135,7 @@ More: [Getting started](docs/getting-started.md) | [Examples](docs/examples.md) 
 </details>
 
 <details>
-<summary><b>🧠 Claude Code</b> — <code>CLAUDE.md</code></summary>
+<summary><b>🧠 Claude Code</b>: <code>CLAUDE.md</code></summary>
 
 ```markdown
 ### Terminal Management
@@ -140,7 +149,7 @@ More: [Getting started](docs/getting-started.md) | [Examples](docs/examples.md) 
 </details>
 
 <details>
-<summary><b>💎 Gemini</b> — <code>GEMINI.md</code></summary>
+<summary><b>💎 Gemini</b>: <code>GEMINI.md</code></summary>
 
 ```markdown
 ### Terminal Management
@@ -154,7 +163,7 @@ More: [Getting started](docs/getting-started.md) | [Examples](docs/examples.md) 
 </details>
 
 <details>
-<summary><b>🔮 Cursor / AGENTS.md</b> — Multi-agent projects</summary>
+<summary><b>🔮 Cursor / AGENTS.md</b>: Multi-agent projects</summary>
 
 ```markdown
 ### Terminal Management
@@ -168,7 +177,7 @@ More: [Getting started](docs/getting-started.md) | [Examples](docs/examples.md) 
 </details>
 
 <details>
-<summary><b>⚡ One-liners</b> — For inline prompt space</summary>
+<summary><b>⚡ One-liners</b>: For inline prompt space</summary>
 
 Short:
 ```markdown
@@ -224,39 +233,43 @@ Background terminals return an ID that the agent can pass to `kill_terminal` (or
 | Claude Code | `CLAUDE.md` | ✅ |
 | Gemini | `GEMINI.md` | ✅ |
 | Cursor | `AGENTS.md` / `.cursorrules` | ✅ |
-| Windsurf | `AGENTS.md` | ✅ |
-| Aider | `.aider.conf.yml` | ✅ |
+| Windsurf | `.windsurfrules` | ✅ |
+| Aider | `.aider.conf.yml` (paste by hand, the installer has no flag for it) | manual |
 | Any agent using VS Code terminals | Any instruction file | ✅ |
 
 ## FAQ
 
-<details>
-<summary><b>Do I need to install anything?</b></summary>
+### Do I need to install anything?
 
-No. This is just copy-paste text that goes into your agent instruction files. No packages, no extensions, no config.
+Only `bash`. Run `install.sh` from a clone, or `npx auto-kill-terminal` from npm. The rules themselves are plain markdown, so you can also paste the five bullet points from "The Fix" into any instruction file by hand.
 
-</details>
+### Which agent files does the installer change?
 
-<details>
-<summary><b>Does this work outside Codespaces?</b></summary>
+With no flags it appends to whichever of `.github/copilot-instructions.md`, `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `.cursorrules`, `.windsurfrules` and `.clinerules` already exist in the project. If none exist it creates `.github/copilot-instructions.md` and `CLAUDE.md`. `--all` creates the Copilot, Claude, Gemini, AGENTS.md and Cursor files; `--copilot`, `--claude`, `--gemini`, `--cursor`, `--windsurf` and `--cline` pick files individually.
 
-Yes. The terminal management rules work anywhere VS Code's terminal API is used. They're most critical in Codespaces because ghost terminals are invisible there, but they help everywhere.
+### Is it safe to run twice?
 
-</details>
+Yes. A file that already contains the rules is skipped. `--force` removes the block this installer wrote earlier and appends a fresh copy, so the rules are never duplicated. `--dry-run` shows the plan and writes nothing.
 
-<details>
-<summary><b>What if my agent doesn't support instruction files?</b></summary>
+### How do I check in CI that the rules are present?
 
-You can include the rules in your prompt directly. Use the one-liner from the "One-liners" section above.
+Run `bash install.sh --check` (or `npx auto-kill-terminal --check`). It prints `[ok]` or `[missing]` per file and exits 1 if any file lacks the rules. It writes nothing.
 
-</details>
+### Does it kill any terminals for me?
 
-<details>
-<summary><b>Will this break my agent's workflow?</b></summary>
+No. The installer never starts, signals or kills processes. It adds instructions that tell the agent to run commands with `isBackground: true`, so a terminal ID comes back, and to kill that terminal after every command.
 
-No. Background terminals with `isBackground: true` behave the same as foreground terminals, except they don't block the shell and they return an ID for cleanup. The agent's commands still execute normally.
+### Does this work outside Codespaces?
 
-</details>
+Yes. The rules apply wherever an agent runs terminal commands in VS Code. Codespaces is where the problem is worst, because background terminals the agent starts are not shown in the terminal panel, so leftovers pile up unseen.
+
+### What if my agent has no instruction file?
+
+Paste the one-liner from "One-liners" into the prompt, or put the five rules in the file your agent does read. `docs/agent-files.md` lists where each agent looks.
+
+### Can I use it in my own project?
+
+Read [LICENSE](LICENSE) first. It is an all-rights-reserved notice, so ask the author before copying or redistributing the code.
 
 ## Contributing
 
