@@ -43,6 +43,6 @@
         "demo": "bash examples/try-it.sh"
     },
     "engines": {
-        "node": ">=18"
+        "node": "^22.20.0 || >=24.5.0"
     }
 }
